@@ -90,6 +90,10 @@ export function getSkillLoadRequestsFromArguments(
   let filePath: unknown;
   switch (toolName) {
     case "skill":
+      // OpenCode 2 identifies the skill as `id`.
+      skillName = args.name ?? args.skill ?? args.id;
+      filePath = "SKILL.md";
+      break;
     case "Skill":
     case "loadSkill":
     case "langfuse_loadSkill":
